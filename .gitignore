@@ -1,0 +1,12 @@
+# local / runtime junk (not part of the shared copy)
+error_log
+*.log
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# secrets that must never be committed
+.env
+.env.*
+int/config.local.php

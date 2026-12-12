@@ -1,0 +1,108 @@
+<style>
+/* Updated styles for the floating alert dialog */
+#floating-alert {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 350px; /* Increased width for better spacing */
+    padding: 30px; /* Increased padding for better spacing */
+    background-color: #fff;
+    border-radius: 15px; /* More rounded corners */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3); /* Deeper shadow for depth */
+    z-index: 1000;
+    text-align: center;
+    display: none;
+    transition: all 0.3s ease; /* Smooth transition */
+}
+
+#overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6); /* Darker overlay */
+    z-index: 999;
+    display: none;
+}
+
+#floating-alert .alert-content h3 {
+    margin: 0;
+    padding-bottom: 10px;
+    font-size: 20px; /* Increased font size */
+    color: #e81586; /* Change color to match button */
+}
+
+#floating-alert .alert-content p {
+    margin: 40px 0; /* Increased margin for larger spacing */
+    font-size: 16px;
+    color: #333; /* Darker text for readability */
+}
+
+#floating-alert .site-name {
+    font-size: 24px; /* Font size for site name */
+    color: #e81586; /* Color for site name */
+    margin-bottom: 15px; /* Spacing below site name */
+}
+
+#floating-alert button {
+    padding: 10px 25px; /* More padding for the button */
+    background-color: #e81586;
+    color: #fff;
+    border: none;
+    border-radius: 25px; /* Rounded button */
+    cursor: pointer;
+    font-size: 16px; /* Increased font size */
+    transition: background-color 0.3s ease; /* Smooth hover effect */
+}
+
+#floating-alert button:hover {
+    background-color: #d41475; /* Darker shade on hover */
+}
+
+/* Close button styles */
+.close-btn {
+    font-size: 20px;
+    color: #e81586;
+    cursor: pointer;
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    transition: color 0.3s ease; /* Smooth transition */
+}
+
+.close-btn:hover {
+    color: #d41475; /* Darker shade on hover */
+}
+</style>
+
+<!-- Floating alert dialog -->
+<div id="overlay"></div>
+<div id="floating-alert">
+    <div class="alert-content">
+        <span class="close-btn" onclick="closeAlert()">&times;</span>
+        <div class="site-name">{{ settings['site_name'] }}</div> <!-- Place for site name -->
+        <h3>Warning!</h3>
+        <p>{% if user['lang'] == "ar" %} {{ settings['banner_text_ar'] }} {% else %} {{ settings['banner_text_en'] }} {% endif %}</p>
+        <button onclick="closeAlert()">Okay</button>
+    </div>
+</div>
+
+<script>
+// Function to show the alert
+function showAlert() {
+    document.getElementById('floating-alert').style.display = 'block';
+    document.getElementById('overlay').style.display = 'block';
+}
+
+// Function to close the alert
+function closeAlert() {
+    document.getElementById('floating-alert').style.display = 'none';
+    document.getElementById('overlay').style.display = 'none';
+}
+
+{% if settings['panner_confirmation'] == 1 %}
+setTimeout(showAlert, 1500);
+{% endif %}
+</script>

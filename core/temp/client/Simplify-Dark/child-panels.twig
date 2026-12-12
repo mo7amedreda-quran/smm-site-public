@@ -1,0 +1,145 @@
+{% include 'header.twig' %}
+
+
+
+      <div class="wrapper-content">
+    <div class="wrapper-content__header">
+          </div>
+    <div class="wrapper-content__body">
+      <!-- Main variables *content* -->
+      <div id="block_166">
+    <div class="header-with-text ">
+        <div class="bg"></div>
+        <div class="divider-top"></div>
+        <div class="divider-bottom"></div>
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="text-block__title">
+                                                    <h5><a target="_self"><span style="color: rgba(243, 156, 17, 1)">Child Panel</span></a><span style="color: rgba(243, 156, 17, 1)"><strong style="font-weight: bold"> </strong></span><strong style="font-weight: bold">is an inexpensive that helps the resellers get more engagement, growth and sales from their advertising efforts.</strong></h5>
+                                            </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    <div class="text-block__description">
+                                                    <p>Features of Child Panel</p>
+<p>1. Import all <a target="_self"><span style="color: rgba(243, 156, 17, 1)">{{ site["site_name"] }}</span></a> Services via API</p>
+<p>2. Set Your Prices with Profit Percentage</p>
+<p>3. All kinds of Currency Support</p>
+<p>4. add, edit, remove, enable, disable services, etc</p>
+<p>5. Activate Own Payment Gateway</p>
+<p>6. Receive payment directly from customers</p>
+<p>7. All admin Panel features and more</p>
+<p>8. Free HTTPS/SSL certificate</p>
+<p>9. Free theme ( Customizable )</p>
+<p>10. Huge Unique Features</p>
+<p><br></p>
+<p>** You need Only a Domain</p>
+<p>** 25$ for Monthly Hosting and Script Rent</p>
+<p>** You have to Add fund To Buy SMM Services</p>
+<p>** There are no affiliate Page In Child SMM Panel</p>
+                                            </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+<div id="block_64">
+    <div class="order-child-form ">
+        <div class="bg"></div>
+        <div class="divider-top"></div>
+        <div class="divider-bottom"></div>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="component_card">
+                        <div class="card">
+                            <form action="/child-panels" method="post" class="component_form_group">
+                                <div class="">
+                                    
+                                    
+                                     {% if errorText %}
+										<div class="alert alert-dismissible alert-danger">
+										  <button type="button" class="close" data-dismiss="alert">×</button>
+										  {{ errorText }}
+										</div>
+									  {% endif %}
+									  {% if successText %}
+										<div class="alert alert-dismissible alert-success">
+										  <button type="button" class="close" data-dismiss="alert">×</button>
+										  {{ successText }}
+										</div>
+									  {% endif %}
+                                    
+                                                                        <div class="form-group">
+                                        <label for="domain" class="control-label">Domain</label>
+                                        <input type="text" class="form-control" id="domain" name="domain" value="">
+                                    </div>
+                                    <div class="component_alert_dns">
+                                        <div class="">
+                                            <div class="alert alert-info">
+                                                <div>Please change nameservers to:</div>
+                                                <ul style="padding-left: 20px">
+                                                                                                            <li>{{settings['panel_ns1']}}</li>
+                                                                            <li>{{settings['panel_ns2']}}</li>
+                                                                                                    </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label" for="createorderform-currency">Currency</label>
+                                       	<select class="form-control" name="panel_currency" aria-required="true">
+                                                {% for curr in site['currencies'] %}
+                                                <option value="{{ curr['name'] }}">{{curr['name']}}</option>
+                                                {% endfor %}
+                                            </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label" for="createorderform-username">Admin username</label>
+                                        <input type="text" id="createorderform-username" class="form-control" name="username" aria-required="true" value="">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label" for="createorderform-password">Admin password</label>
+                                        <input type="password" id="createorderform-password" class="form-control" name="password" aria-required="true">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label" for="createorderform-password_confirm">Confirm password</label>
+                                        <input type="password" id="createorderform-password_confirm" class="form-control" name="password_confirm" aria-required="true">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="price" class="control-label">Price per month</label>
+                                        <input type="text" class="form-control" id="price" value=" {{ currency["symbol"]  }} {{ (settings["panel_price"]*currency["value"]) |round(2, 'floor') }}
+                                       " readonly>
+                                    </div>
+                                </div>
+                                 <div class="component_button_submit">
+                                    <div class="">
+                                        <button class="btn btn-block btn-big-primary" type="submit">
+                                            Submit order
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<br>
+
+							
+
+
+{% include 'footer.twig' %}

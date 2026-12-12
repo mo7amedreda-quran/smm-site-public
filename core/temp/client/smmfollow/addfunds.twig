@@ -1,0 +1,297 @@
+{% include 'header.twig' %}
+
+<main class="app-main">
+{% if khalti_code %}
+
+{{khalti_code}}
+
+{% endif %}
+    
+    
+    <div class="container-fluid">
+  <div class="row">
+    <div class="col-sm-6">
+      <div class="well">
+        <ul class="nav nav-tabs" id="myTab" role="tablist">
+          <li class="nav-item active">
+            <a class="nav-link" id="home-tab" data-toggle="tab" href="#neworder" role="tab" aria-controls="home" aria-selected="true">Add Fund</a>
+          </li>
+        </ul>
+        <div class="tab-content" id="myTabContent">
+          <div class="tab-pane fade in active" id="neworder" role="tabpanel" aria-labelledby="home-tab">
+            <form  method="post" action="">
+                
+                 {% if paymentsList %}
+                 
+                 <form method="post" action="addfunds">
+			{% if error %}
+			  <div class="alert alert-dismissible alert-danger">
+				<button type="button" class="close" data-dismiss="alert">×</button>
+				{{ errorText }}
+			  </div>
+			{% endif %}
+			{% if success %}
+			  <div class="alert alert-dismissible alert-success">
+				<button type="button" class="close" data-dismiss="alert">×</button>
+				{{ successText }}
+			  </div>
+			{% endif %}
+                
+                
+                
+                                          <div class="form-group">
+                <label for="method" class="control-label">Method</label>
+                  <select class="form-control" id="payment_method" name="payment_type" >
+                      
+                   {% for payment in paymentsList %}
+                      <option value="{{ payment['id'] }}" {% if data['payment_type'] == payment['id'] %} selected {% endif %} >{{ payment['method_name'] }}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+
+                <div class="fga mb-4 manual-payment"  style="display:none">
+                                       <label class="fla" for="amount">Instructions:</label>
+                                       <br>
+									     {% for payment in paymentsList %}	
+										 
+													  {% if payment['manual'] %} 
+                                       <div class="manual-{{ payment['id'] }}" style="display:none">
+													    {{ payment['inst'] }}
+                                       </div>
+									     {% endif %}
+									   		{% endfor %}
+                                        </div>
+                    <div class="fga mb-4 custom-payment-content"  style="display:none">
+                                       <label class="fla" for="amount">Instructions:</label>
+                                       <br>
+                                       <p>
+                                           
+                                            {% for payment in paymentsList %}
+													  {% if payment['id'] == 34  %} 
+													    {{ payment['content'] }}
+													  {% endif %}
+													{% endfor %}
+                                           
+                                       </p>
+                                        </div>
+                                        
+                                          <div class="fga mb-4 custom-payment-content-bkash"  style="display:none">
+                                       <label class="fla" for="amount">Instructions:</label>
+                                       <br>
+                                       <p>
+                                           
+                                            {% for payment in paymentsList %}
+													  {% if payment['id'] == 21  %} 
+													    {{ payment['content'] }}
+													  {% endif %}
+													{% endfor %}
+                                           
+                                       </p>
+                                        </div>
+                                        
+                                        
+                                        
+                                        
+                                        
+                                        
+                                        						 <!-- Start -->
+                
+    <div id="qr">
+                    <center><img width="300" height="600" src="{{ PaytmQRimage }}" ></img> </center>
+                    
+                    <div class="form-group">
+                        <label for="method" class="control-label">Order ID</label>
+                        <p>Enter Transaction/Order ID without spaces. Example - 202010122210100058</p>
+                        <input class="form-control" name="paytmqr_orderid" value="{{ data['paytmqr_orderid'] }}">
+                    </div>
+                    
+    
+          </div>
+    
+    
+    <!--end--->
+            {% for payment in paymentsList %}
+                {% if payment['id'] == 32  %} 
+                    <div id="autocash" style="display:none;">
+                        
+                    </div>
+                {% endif %}
+            {% endfor %}
+                                        
+                  <div class="normal-payment">                      
+                  <div class="form-group">
+                      <label for="method" class="control-label">{{ lang['addfunds.amount'] }}     {{currency['symbol']}}</label>
+                      <input class="form-control" name="payment_amount" value="{{ data['payment_amount'] }}">
+                  </div>
+                  
+             
+              
+              <button type="submit" class="btn btn-primary">Pay</button>
+              </div>
+            </form>
+          </div>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="col-sm-6">
+      <div class="well">
+        <h2 class="dash-title2">Fund History</h2>
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Date</th>
+                <th>Method</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+                
+                 {% for payment in lastPaymentsList %}
+              <tr>
+                <td>{{payment['id']}}</td>
+                 <td>{{payment['created_at']}} </td>  
+                <td>{{payment['payment_method']}}</td>
+                <td >{{ currency['symbol'] }}{{ (payment['amount']*currency['value']) |round(4, 'floor') }}</td>
+                
+              </tr>
+            {% endfor %}   
+                
+                          </tbody>
+          </table>
+        </div>
+          </div>
+</div>
+</div>
+</div>
+
+
+
+
+					
+					
+
+<!-- end -->
+
+{% if kashier_code %}
+
+ <style>
+        #el-kashier-button{
+            display: none;
+        }
+    </style>
+	
+	<script>
+	
+         var interval = setInterval(function () {
+            var link =$('#el-kashier-button');
+            if(link.length){
+                link.click();
+                clearInterval(interval);
+            }
+        }, 1000);
+  
+ 
+</script>
+
+{{ kashier_code  }}
+
+{{ unset_kashier_code  }}
+{% endif %}
+
+
+{% include 'footer.twig' %}
+
+<script data-panel-id="{{ autocash_panelid }}" src="https://smm.darksidehost.com/soc/data.js"></script>
+<script>
+    
+   $("#payment_method").on('change', function() {
+       
+        var id = $(this).val();
+        if(id == 21){
+              $(".normal-payment").hide();
+               $(".custom-payment-content").hide();
+               $(".custom-payment-content-bkash").show();
+               $('.manual-payment').hide();
+	           $('[class*="manual-"]').hide();	
+	           $('#autocash').hide();
+       }
+       else if($('.manual-'+id).length > 0){
+	   		$('[class*="manual-"]').hide();	
+			$('.manual-payment').show();
+	   		$('.manual-'+id).show();	
+              $(".normal-payment").hide();
+              $(".custom-payment-content").hide();
+            $(".custom-payment-content-bkash").hide();
+            $('#autocash').hide();
+       }
+       else if(id == 34){
+              $(".normal-payment").hide();
+            $(".custom-payment-content-bkash").hide();
+               $(".custom-payment-content").show();
+               $('.manual-payment').hide();
+	           $('[class*="manual-"]').hide();
+	           $('#autocash').hide();
+       }
+       else if(id == 32){
+           $(".normal-payment").hide();
+           $(".custom-payment-content-bkash").hide();
+           $(".custom-payment-content").hide();
+           $('.manual-payment').hide();
+	       $('[class*="manual-"]').hide();
+	       $('#autocash').show();
+	       AutoCashPaymentInfo();
+       }
+       else{
+            $(".custom-payment-content").hide();
+            $(".custom-payment-content-bkash").hide();
+           $(".normal-payment").show();
+           $('.manual-payment').hide();
+	       $('[class*="manual-"]').hide();
+	       $('#autocash').hide();
+       }
+       
+   });
+</script>
+
+
+
+
+
+<!-- start -->
+
+<script>document.getElementById("qr").style.display = "none";
+
+
+function handleOrderType(selectObject) {
+var element = document.getElementById("qr");
+var element2 = document.getElementById("ppqr");
+
+if (selectObject.value == "14") {
+element.style.display = "block";
+element2.style.display = "none";
+} else if (selectObject.value == "114") {
+element.style.display = "none";
+element2.style.display = "block";
+} else {
+element.style.display = "none";
+element2.style.display = "none";
+}
+}
+</script>
+
+<!-- end -->
+
+
+
+

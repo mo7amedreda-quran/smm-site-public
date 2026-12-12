@@ -1,0 +1,523 @@
+{% include 'header.twig' %}
+
+
+
+     <div class="wrapper-content">
+    <div class="wrapper-content__header">
+          </div>
+    <div class="wrapper-content__body">
+      <!-- Main variables *content* -->
+      <div id="block_213">
+  <div class="totals ">
+    <div class="bg"></div>
+    <div class="divider-top"></div>
+    <div class="divider-bottom"></div>
+    <div class="container-fluid">
+      <div class="row align-items-start justify-content-start">
+                              <div class="col-lg-3 col-md-6 col-sm-12 mb-2 mt-2">
+              <div class="card h-100"
+                   style="
+                                                                                    padding-top: 24px;                                  padding-bottom: 24px;                                                                                                                                                                                                                                  border-left-width: 0px;                                  border-right-width: 0px;                                  border-bottom-width: 0px;                                  border-top-width: 0px;                                                                  border-style: solid; ">
+                <div class="totals-block__card">
+                                      <div class="totals-block__card-left">
+                      <div
+                          class="totals-block__icon-preview style-bg-primary-alpha-10 style-border-radius-default style-text-primary"
+                          style="
+                           background: rgba(243, 156, 17, 0.1);                                                                                                                                                                                               ">
+                        <span class="totals-block__icon style-text-primary far fa-user" style="
+                            font-size: 38px;
+                            transform: rotate(0deg);
+                            color: rgba(243, 156, 17, 1);
+                            text-shadow: none;
+                            border-radius: 0px;
+                            "></span>
+                      </div>
+                    </div>
+                                    <div class="totals-block__card-right">
+                    <div class="totals-block__count">
+                      <h2 class="totals-block__count-value style-text-primary"
+                           style=" color: rgba(243, 156, 17, 1);  font-size: 29px; line-height: 29px; ">
+                                                                              {{ user['username'] }}
+                                                                                                </h2>
+                    </div>
+                    <div class="totals-block__card-name">
+                                              <p>Welcome to panel!</p>
+                                          </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+                                        <div class="col-lg-3 col-md-6 col-sm-12 mb-2 mt-2">
+              <div class="card h-100"
+                   style="
+                                                                                    padding-top: 24px;                                  padding-bottom: 24px;                                                                                                                                                                                                                                  border-left-width: 0px;                                  border-right-width: 0px;                                  border-bottom-width: 0px;                                  border-top-width: 0px;                                                                  border-style: solid; ">
+                <div class="totals-block__card">
+                                      <div class="totals-block__card-left">
+                      <div
+                          class="totals-block__icon-preview style-bg-primary-alpha-10 style-border-radius-default style-text-primary"
+                          style="
+                           background: rgba(243, 156, 17, 0.1);                                                                                                                                                                                               ">
+                        <span class="totals-block__icon style-text-primary far fa-clipboard-list" style="
+                            font-size: 38px;
+                            transform: rotate(0deg);
+                            color: rgba(243, 156, 17, 1);
+                            text-shadow: none;
+                            border-radius: 0px;
+                            "></span>
+                      </div>
+                    </div>
+                                    <div class="totals-block__card-right">
+                    <div class="totals-block__count">
+                      <h2 class="totals-block__count-value style-text-primary"
+                           style=" color: rgba(243, 156, 17, 1);  font-size: 29px; line-height: 29px; ">
+                                                                               {{ currency["symbol"]  }} {{ (user["spent"]*currency["value"]) |round(2, 'floor') }}
+                                                                                                </h2>
+                    </div>
+                    <div class="totals-block__card-name">
+                                              <p>Spent balance</p>
+                                          </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+                                                          <div class="col-lg-3 col-md-6 col-sm-12 mb-2 mt-2">
+              <div class="card h-100"
+                   style="
+                                                                                    padding-top: 24px;                                  padding-bottom: 24px;                                                                                                                                                                                                                                  border-left-width: 0px;                                  border-right-width: 0px;                                  border-bottom-width: 0px;                                  border-top-width: 0px;                                                                  border-style: solid; ">
+                <div class="totals-block__card">
+                                      <div class="totals-block__card-left">
+                      <div
+                          class="totals-block__icon-preview style-bg-primary-alpha-10 style-border-radius-default style-text-primary"
+                          style="
+                           background: rgba(243, 156, 17, 0.1);                                                                                                                                                                                               ">
+                        <span class="totals-block__icon style-text-primary far fa-money-bill" style="
+                            font-size: 38px;
+                            transform: rotate(0deg);
+                            color: rgba(243, 156, 17, 1);
+                            text-shadow: none;
+                            border-radius: 0px;
+                            "></span>
+                      </div>
+                    </div>
+                                    <div class="totals-block__card-right">
+                    <div class="totals-block__count">
+                      <h2 class="totals-block__count-value style-text-primary"
+                           style=" color: rgba(243, 156, 17, 1);  font-size: 29px; line-height: 29px; ">
+                                                                               {{ currency["symbol"]  }} {{ (user["balance"]*currency["value"]) |round(2, 'floor') }}
+                                                                                                </h2>
+                    </div>
+                    <div class="totals-block__card-name">
+                                              <p>Account balance</p>
+                                          </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+                                        <div class="col-lg-3 col-md-6 col-sm-12 mb-2 mt-2">
+              <div class="card h-100"
+                   style="
+                                                                                    padding-top: 24px;                                  padding-bottom: 24px;                                                                                                                                                                                                                                  border-left-width: 0px;                                  border-right-width: 0px;                                  border-bottom-width: 0px;                                  border-top-width: 0px;                                                                  border-style: solid; ">
+                <div class="totals-block__card">
+                                      <div class="totals-block__card-left">
+                      <div
+                          class="totals-block__icon-preview style-bg-primary-alpha-10 style-border-radius-default style-text-primary"
+                          style="
+                           background: rgba(243, 156, 17, 0.1);                                                                                                                                                                                               ">
+                          
+                          
+                          
+                           <span class="totals-block__icon style-text-primary far fa-users" style="
+                            font-size: 38px;
+                            transform: rotate(0deg);
+                            color:rgba(243, 156, 17, 1) ;
+                            text-shadow: none;
+                            border-radius: 0px;
+                            "></span>
+                          
+                     
+                      </div>
+                    </div>
+                                    <div class="totals-block__card-right">
+                    <div class="totals-block__count">
+                      <h2 class="totals-block__count-value style-text-primary"
+                           style=" color: rgba(243, 156, 17, 1);  font-size: 29px; line-height: 29px; ">
+                                                                          {{ordersCount}}
+                                              </h2>
+                    </div>
+                    <div class="totals-block__card-name">
+                                              <p>Total Order</p>
+                                          </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+                                          </div>
+    </div>
+  </div>
+</div>
+{% include 'banner.twig' %}
+<style>
+.service-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 0px;
+    color:white;
+}
+
+.service-button {
+    margin: 5px;
+    padding: 10px 10px;
+    border-radius: 5px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    transition: transform 0.2s;
+    min-width: 120px;
+    text-decoration: none;
+}
+
+.service-button img {
+    width: 20px;
+    height: 20px;
+    margin-right: 10px;
+}
+
+.service-button a {
+    color:white;
+    text-decoration: none;
+}
+
+.service-button:hover {
+    transform: scale(1.1);
+    text-decoration: none;
+}
+
+@media (max-width: 600px) {
+    .service-buttons {
+        justify-content: center;
+    }
+
+    .service-button {
+        margin-bottom: 10px;
+    }
+}
+</style>
+<div class="col-lg-3 col-md-6 col-sm-12 mb-2 mt-2">
+<div class="card h-100"
+   style="
+                                                                    padding-top: 24px;                                  padding-bottom: 24px;                                                                                                                                                                                                                                  border-left-width: 0px;                                  border-right-width: 0px;                                  border-bottom-width: 0px;                                  border-top-width: 0px;                                                                  border-style: solid; ">
+<div class="totals-block__card">
+<div class="totals-block__card">
+<div class="totals-block__card-name">
+  <p>Filter Services</p>
+</div>
+<div class="service-buttons">
+    <div class="service-button" style="background-color: #3b5998;">
+        <a href="#facebook" onclick="showService('facebook')">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg" alt="فيسبوك" class="icon"> فيسبوك
+        </a>
+    </div>
+    <div class="service-button" style="background-color: #C13584;">
+        <a href="#instagram" onclick="showService('instagram')">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="انستجرام" class="icon"> انستجرام
+        </a>
+    </div>
+    <div class="service-button" style="background-color: #FF0000;">
+        <a href="#youtube" onclick="showService('youtube')">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/4/42/YouTube_icon_%282013-2017%29.png" alt="يوتيوب" class="icon"> يوتيوب
+        </a>
+    </div>
+    <div class="service-button" style="background-color: #1DA1F2;">
+        <a href="#twitter" onclick="showService('twitter')">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTI-h-e2hgz8mwGfCt4gvj4IgMG_wAUolVM6w&s" alt="تويتر" class="icon"> تويتر
+        </a>
+    </div>
+    <div class="service-button" style="background-color: orange;">
+        <a href="#snapchat" onclick="showService('snapchat')">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4_LvFNWMPWnIUy3Kz-V0mkWzzqbFdPYaBGw&usqp=CAU" alt="سناب شات" class="icon"> سناب شات
+        </a>
+    </div>
+    <div class="service-button" style="background-color: #0077B5;">
+        <a href="#linkedin" onclick="showService('linkedin')">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png" alt="لينكد إن" class="icon"> لينكد إن
+        </a>
+    </div>
+    <div class="service-button" style="background-color: #69C9D0;">
+        <a href="#tiktok" onclick="showService('tiktok');">
+            <img src="https://i.pinimg.com/originals/c0/5a/42/c05a42a877f3efa475f65aaae6ccb7a2.png" alt="تيك توك" class="icon"> تيك توك
+        </a>
+    </div>
+    <div class="service-button" style="background-color: #E60023;">
+        <a href="#pinterest" onclick="showService('pinterest')">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Pinterest-logo.png" alt="بينتيريست" class="icon"> بينتيريست
+        </a>
+    </div>
+    <div class="service-button" style="background-color: #0088CC;">
+        <a href="#telegram" onclick="showService('telegram')">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" alt="تيليجرام" class="icon"> تيليجرام
+        </a>
+    </div>
+    <div class="service-button" style="background-color: green;">
+        <a href="#telegram" onclick="showService('everything')">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Golden_star.svg/1200px-Golden_star.svg.png" alt="الكل" class="icon"> الكل
+        </a>
+    </div>
+</div>
+</div></div></div></div>
+
+<div id="block_206">
+  <div class="new_order-block ">
+    <div class="bg"></div>
+    <div class="divider-top"></div>
+    <div class="divider-bottom"></div>
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-lg-7 mb-3 mb-lg-0">
+          <div class="component_form_group component_card component_radio_button">
+            <div class="card ">
+              <form action="/" method="post" id="order-form">
+                <div class="component_button_forms">
+                    
+                    
+                    {% if error %}
+                     <div class="alert alert-dismissible alert-danger">
+                        {{ errorText }}
+                     </div>
+                     {% endif %}
+                     {% if data["order"]["success"] == 1 %}
+                     <div class="alert alert-dismissible alert-success">
+                        <strong> {{ lang["neworder.success.id"] }}: </strong> {{ data['order']['id'] }} <br>
+                        <strong> {{ lang["neworder.success.service"] }}: </strong> {{ data['order']['service'] }} <br>
+                        <strong> {{ lang["neworder.success.link"] }}: </strong> {{ data['order']['link'] }} <br>
+                        <strong> {{ lang["neworder.success.quantity"] }}: </strong> {{ data['order']['quantity'] }} <br>
+                        <strong> {{ lang["neworder.success.charge"] }}: </strong> {{ data['order']['price'] }} <br>
+                        <strong> {{ lang["neworder.success.balance"] }}: </strong>{{ data['order']['balance'] }} <br>
+                     </div>
+                     {% endif %}
+                     {% if data["order"]["success"] == 2 %}
+                     <div class="alert alert-dismissible alert-success">
+                        <strong> {{ lang["neworder.success.id"] }}: </strong> {{ data['order']['id'] }} <br>
+                        <strong> {{ lang["neworder.success.service"] }}: </strong> {{ data['order']['service'] }} <br>
+                        <strong> {{ lang["neworder.success.username"] }}: </strong> {{ data['order']['link'] }} <br>
+                        <strong> {{ lang["neworder.success.quantity"] }}: </strong> {{ data['order']['min'] }} - {{ data['order']['max'] }} <br>
+                        <strong> {{ lang["neworder.success.posts"] }}: </strong> {{ data['order']['posts'] }} <br>
+                        <strong> {{ lang["neworder.success.delay"] }}: </strong>{{ data['order']['delay'] }} <br>
+                     </div>
+                     {% endif %}
+									  
+			 {% if categories %}
+               <div class="form-group mb-3">
+                      <label for="orderform-category" class="control-label">Category</label>
+                       <select
+                          class="form-control"
+                          id="neworder_category"
+                          name="categories"
+                          data-select="true"
+                          data-select-search="true"
+                          data-select-search-placeholder="Search" style="display: none">
+
+               
+                  {% for category in categories %}
+                  <option {% if category['category_id'] == data["categories"] %} selected {% endif %} value="{{ category['category_id'] }}" ><i class="{{ category["icon"] }}"></i>{{ category["category_name"] }}</option>
+                  {% endfor %}
+                </select>
+
+                <div class="dropdown">
+                  <button class="form-control text-left" type="button" id="dropdownMenu3" data-toggle="dropdown" aria-haspopup="false" aria-expanded="false">
+                    <span id="categoryTitle"></span>
+                    <i class="fas fa-chevron-down float-right" aria-hidden="true"></i>
+                  </button>
+                  <div class="dropdown-menu" aria-labelledby="dropdownMenu2" id="category-drop">
+                  </div>
+                </div>
+            </div>
+          {% endif %}
+          
+          <!-- end -->
+                   
+                   
+                   
+           <!-- form-group end -->
+           <div class="form-group mb-3">
+                    <label for="orderform-service" class="control-label">Service</label>
+                  
+                   <select class="form-control" id="neworder_services" name="services" style="display: none;"> </select>
+
+											<div class="dropdown">
+												<button class="form-control text-left" type="button" id="dropdownMenu2" data-toggle="dropdown" aria-haspopup="false" aria-expanded="false">
+													<span id="serviceTitle"></span>
+													<i class="fa fa-caret-down float-right" aria-hidden="true"></i>
+												</button>
+												<div class="dropdown-menu" aria-labelledby="dropdownMenu2" id="orders-drop">
+
+												</div>
+											</div>
+                                       </div>
+                                       
+
+                                       <!-- form-group end -->
+                     
+                      <div id="neworder_fields"></div>
+        
+                  <div class="form-group mb-3">
+                    <label for="charge" class="control-label">Charge</label>
+                    <input type="text" class="form-control" id="charge" value="" readonly>
+                  </div>
+                  
+                  
+                    
+
+                        {% if neworderTerms %}
+                        <div class="checkbox">
+                           <label>
+                           <input type="checkbox" name="neworder_check">{{ lang['neworder.recheck'] }}
+                           </label>
+                        </div>
+                        {% endif %}
+					
+                      
+                  <div class="new-order-button-submit component_button_submit ">
+                  <button style="background-color:#ffa807 ;color: white;" type="submit" class="btn btn-block btn-big-primary">Submit</button>
+                </div>
+                </form>
+              </div>
+              
+             
+            </div>
+        </div>
+    </div>
+    
+     <br>
+			
+		 
+<div class="col-lg-5 announcements">
+
+<table class="table">
+<thead>
+<tr>
+
+<th>Title</th>
+<th class="width-service-name">Content</th>
+
+<th class="nowrap">Date</th>
+
+
+</tr>
+</thead>
+<tbody>
+{% for new in newsList %}
+
+<tr>
+
+<td> <img width="30" class="mr-1" src="/img/icons/{{ new['news_icon'] }}.png">{{ new['news_title'] }} </td>
+<td>
+{{ new['news_content'] }}
+</td>
+<td>{{ new['news_date'] }}</td>
+
+</tr>{% endfor %}
+</tbody>
+</table>
+  
+ 
+</div>
+
+
+
+
+  </div>
+</div>
+  </div>
+</div>
+
+<script>
+var categories = {{categories|json_encode()}};
+</script>
+<script>
+function showService(category) {
+    $('#neworder_category').trigger('change');
+    var category_2 = null;
+
+    switch (category) {
+        case 'instagram':
+            category_2 = "انستجرام";
+            break;
+        case 'facebook':
+            category_2 = "فيسبوك";
+            break;
+        case 'youtube':
+            category_2 = "يوتيوب";
+            break;
+        case 'twitter':
+            category_2 = "تويتر";
+            break;
+        case 'tiktok':
+            category_2 = "تيكتوك";
+            break;
+        case 'telegram':
+            category_2 = "تيليجرام";
+            break;
+        case 'snapchat':
+            category_2 = "اسنابشات";
+            break;
+        case 'pinterest':
+            category_2 = "بينتيريست";
+            break;
+        case 'linkedin':
+            category_2 = "لينكدان";
+            break;
+        default:
+            category_2 = null;
+            break;
+    }
+
+    $('#neworder_category').html("");
+
+    let hasOptions = false;
+
+    categories.forEach(element => {
+        if (category === "everything") {
+            $('#neworder_category').append("<option value='" + element.category_id + "'><i class='" + element.icon + "'></i> " + element.category_name + "</option>");
+            hasOptions = true;
+        } else if (category === "other") {
+            if (!element.category_name.toLowerCase().includes("instagram") &&
+                !element.category_name.toLowerCase().includes("facebook") &&
+                !element.category_name.toLowerCase().includes("youtube") &&
+                !element.category_name.toLowerCase().includes("twitter") &&
+                !element.category_name.toLowerCase().includes("tiktok") &&
+                !element.category_name.toLowerCase().includes("telegram")) {
+                $('#neworder_category').append("<option value='" + element.category_id + "'><i class='" + element.icon + "'></i> " + element.category_name + "</option>");
+                hasOptions = true;
+            }
+        } else if (element.category_name.toLowerCase().includes(category) || element.category_name.toLowerCase().includes(category_2)) {
+            $('#neworder_category').append("<option value='" + element.category_id + "'><i class='" + element.icon + "'></i> " + element.category_name + "</option>");
+            hasOptions = true;
+        }
+    });
+
+    if (!hasOptions) {
+        $('#neworder_category').html("<option value='null'><i class=''></i> Test</option>");
+        Swal.fire({
+          icon: 'warning',
+          text: 'لا يوجد خدمات لهذه الفئة',
+          showConfirmButton: true,
+          confirmButtonText: 'Okay'
+        });
+    }
+
+    $('#neworder_category').trigger('change');
+}
+    </script>    
+      
+      <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+       
+{% include 'footer.twig' %}
+
+
+
+
+
